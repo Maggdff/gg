@@ -1,2 +1,24 @@
-sudo apt install -y libelf1t64 kali-wallpapers-2026 python3-numpy
+cat << 'EOF' > fix_kali.sh
+#!/bin/bash
+echo "[1] فحص الحزم المكسورة وتهيئة dpkg..."
+sudo dpkg --configure -a
+
+echo "[2] إزالة حزم بايثون القديمة المتعارضة مع 3.14..."
+sudo dpkg --remove --force-remove-reinstreq python3-snappy python3-tables-lib python3-sqlalchemy-ext 2>/dev/null
+
+echo "[3] محاولة إصلاح التبعيات عبر apt..."
 sudo apt --fix-broken install -y
+
+echo "[4] إعادة تهيئة أي حزم متبقية..."
+sudo dpkg --configure -a
+
+echo "[5] تحديث القوائم مع تجاوز خطاف بايثون مؤقتاً إن لزم..."
+sudo apt update -o APT::Update::Post-Invoke-Success::=
+
+echo "[6] إعادة تثبيت python3-apt لضبط التوافق مع بايثون..."
+sudo apt install --reinstall -y python3-apt
+
+echo "انتهى الفحص!"
+EOF
+chmod +x fix_kali.sh
+./fix_kali.sh
