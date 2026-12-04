@@ -1,1 +1,2 @@
-sudo dpkg -i /var/cache/apt/archives/python3-minimal_3.14*.deb /var/cache/apt/archives/libpython3-stdlib_3.14*.deb /var/cache/apt/archives/python3_3.14*.deb
+sudo apt install -y libelf1t64 kali-wallpapers-2026 python3-numpy
+sudo apt --fix-broken install -y
