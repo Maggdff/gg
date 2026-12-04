@@ -1,0 +1,1 @@
+sudo dpkg -i /var/cache/apt/archives/python3-minimal_3.14*.deb /var/cache/apt/archives/libpython3-stdlib_3.14*.deb /var/cache/apt/archives/python3_3.14*.deb
